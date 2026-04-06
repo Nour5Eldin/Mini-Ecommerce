@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Ecommerce</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <h1>Mini Ecommerce</h1>
+    <nav class="navbar">
+        <input type="text" id="search" placeholder="Search products ...">
+        <select id="category">
+            <option value="">All Categories</option>
+        </select>
+        <input type="number" name="minPrice" id="minPrice" placeholder="MinPrice">
+        <input type="number" name="maxPrice" id="maxPrice" placeholder="MaxPrice">
+        <div id="cartIcon" class="cart-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount">0</span>
+        </div>
+    </nav>
+    <section id="products" class="products"></section>
+    <div id="pagination" class="pagination"></div>
+    <div id="pageInfo" class="pageInfo"></div>
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <span id="closeCart" class="close">&times;</span>
+            <h2>Shopping Cart</h2>
+            <ul id="cartItems"></ul>
+            <p>Total: $<span id="cartTotal">0.00</span></p>
+            <button id="checkoutBtn" class="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>
