@@ -6,40 +6,105 @@
     <title>Mini Ecommerce</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <h1>Mini Ecommerce</h1>
-    <nav class="navbar">
-        <input type="text" id="search" placeholder="Search products ...">
-        <select id="category">
-            <option value="">All Categories</option>
-        </select>
-        <input type="number" name="minPrice" id="minPrice" placeholder="MinPrice">
-        <input type="number" name="maxPrice" id="maxPrice" placeholder="MaxPrice">
-        <div id="cartIcon" class="cart-icon">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span id="cartCount">0</span>
+
+    <!-- Header -->
+    <header class="header">
+        <h1><i class="fa-solid fa-bag-shopping"></i> ShopZone</h1>
+        <div class="header-right">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search" placeholder="Search products...">
+            </div>
+            <div id="cartIcon" class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </div>
         </div>
-    </nav>
-    <section id="products" class="products"></section>
-    <div id="pagination" class="pagination"></div>
-    <div id="pageInfo" class="pageInfo"></div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Price Range</label>
+                    <div class="price-range-display">
+                        <span id="minPriceDisplay">$0</span>
+                        <span id="maxPriceDisplay">$0</span>
+                    </div>
+                    <div class="range-slider">
+                        <input type="range" id="minPrice" min="0" value="0" step="1">
+                        <input type="range" id="maxPrice" min="0" value="0" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-arrow-right-arrow-left"></i> Sort</h3>
+                <div class="sort-buttons">
+                    <button onclick="sortProducts('asc')">
+                        <i class="fa-solid fa-arrow-up"></i> Low to High
+                    </button>
+                    <button onclick="sortProducts('desc')">
+                        <i class="fa-solid fa-arrow-down"></i> High to Low
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="products-header" class="products-header">
+                <span id="resultsCount"></span>
+            </div>
+            <section id="products" class="products"></section>
+            <div id="pagination" class="pagination"></div>
+            <div id="pageInfo" class="pageInfo"></div>
+        </main>
+    </div>
+
+    <!-- Cart Modal -->
     <div id="cartModal" class="cart-modal">
         <div class="cart-modal-content">
-            <span id="closeCart" class="close">&times;</span>
-            <h2>Shopping Cart</h2>
-            <ul id="cartItems"></ul>
-            <p>Total: $<span id="cartTotal">0.00</span></p>
-            <button id="checkoutBtn" class="checkoutBtn">Checkout</button>
+            <div class="cart-modal-header">
+                <h2><i class="fa-solid fa-cart-shopping"></i> Shopping Cart</h2>
+                <span id="closeCart" class="close">&times;</span>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <p class="cart-total-line">Total: <span id="cartTotal">0.00</span> EGP</p>
+                <button id="checkoutBtn" class="checkoutBtn">
+                    <i class="fa-solid fa-credit-card"></i> Checkout
+                </button>
+            </div>
         </div>
     </div>
+
+    <!-- Product Modal -->
     <div id="productModal" class="modal">
         <div class="modal-content">
             <span class="close-btn">&times;</span>
             <div id="modalBody"></div>
         </div>
     </div>
+
+    <!-- Toast -->
     <div id="toast" class="toast"></div>
+
     <script src="script.js"></script>
 </body>
 </html>
