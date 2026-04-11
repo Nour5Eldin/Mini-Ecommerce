@@ -56,30 +56,41 @@ function showToast(message) {
 function viewProductDetails(product) {
     const modal = document.getElementById('productModal');
     const modalBody = document.getElementById('modalBody');
-    id = "stars-loop"
-    const stars = Math.round(product.ratingsAverage);
+    
+    const totalStars = 5
+    const filledStars = Math.round(product.ratingsAverage);
     let starsHTML = '';
-    for (let i = 0; i < stars; i++) {
-        starsHTML += '<i class="fa-solid fa-star"></i>';
+    for (let i = 1; i <= totalStars; i++) {
+        starsHTML += i <= filledStars
+            ? '<i class="fa-solid fa-star"></i>'
+            : '<i class="fa-regular fa-star"></i>';
     } 
     modalBody.innerHTML = `
         <div class="product-details">
-        <div class="product-image">
-            <img src="${product.imageCover}" alt="${product.title}">
-        </div>
-        <div class="product-info">
-            <h2>${product.title}</h2>
-            <p><strong>Category:</strong> ${product.category.name}</p>
-            <p><strong>Price:</strong> $${product.price}</p>
-            <p>${product.description}</p>
-            <div class="rating">
-             ${starsHTML}
-             <span>${product.ratingsAverage} (${product.ratingsQuantity} reviews)</span>
+            <div class="product-image">
+                <img src="${product.imageCover}" alt="${product.title}">
+            </div>
+            <div class="product-info">
+                <span class="category-badge">${product.category.name}</span>
+                <h2>${product.title}</h2>
+                <p class="modal-description">${product.description}</p>
+                <div class="rating">
+                    <div class="stars">${starsHTML}</div>
+                    <span class="rating-text">${product.ratingsAverage} <span class="reviews">(${product.ratingsQuantity} reviews)</span></span>
+                </div>
+                <div class="modal-footer">
+                    <span class="modal-price">$${product.price}</span>
+                    <button class="modal-add-to-cart">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
             </div>
         </div>
-        </div>
     `;
-   
+    modalBody.querySelector('.modal-add-to-cart').addEventListener('click', () => {
+        addToCart(product);
+        showToast(`Added "${product.title}" to cart!`);
+     });
     modal.style.display = 'block';
     modal.querySelector('.close-btn').addEventListener('click', () => {
         modal.style.display = 'none';

@@ -320,3 +320,75 @@ h1 {
     color: #FFD700;
     font-size: 16px;
 }
+/* Category Badge */
+.category-badge {
+    display: inline-block;
+    background: #f0f4ff;
+    color: #007BFF;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+/* Modal Description */
+.modal-description {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+/* Rating - النجوم الفاضية */
+.rating .stars {
+    display: flex;
+    gap: 3px;
+}
+.rating .fa-star {
+    color: #FFD700;
+    font-size: 16px;
+}
+.fa-regular.fa-star {
+    color: #ccc;
+}
+.rating-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+.reviews {
+    color: #888;
+    font-weight: normal;
+}
+
+/* Modal Footer - السعر والزرار */
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+.modal-price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #007BFF;
+}
+.modal-add-to-cart {
+    padding: 10px 20px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.modal-add-to-cart:hover {
+    background: #007BFF;
+}
