@@ -1,12 +1,12 @@
-const API_URL = 'https://fakestoreapi.com/products';
+const API_URL = 'https://ecommerce.routemisr.com/api/v1/products';
 let allProducts = [];
 let filteredProducts = [];
 let currentPage = 1;
 const PerPage = 3;
 async function getProducts() {
     const response = await fetch(API_URL);
-    const products = await response.json();
-    return products;
+    const data = await response.json();
+    return data.data;
     
 }
 function displayProducts(products) {
@@ -16,7 +16,7 @@ function displayProducts(products) {
         const productCard = document.createElement('div');
         productCard.classList.add('card');
         productCard.innerHTML = `
-            <img src="${product.image}" alt="${product.title}">
+            <img src="${product.imageCover}" alt="${product.title}">
             <h3>${product.title}</h3>
             <p>$${product.price}</p>
             <button class="add-to-cart-btn">Add to Cart</button>
@@ -57,7 +57,7 @@ function viewProductDetails(product) {
     const modal = document.getElementById('productModal');
     const modalBody = document.getElementById('modalBody');
     id = "stars-loop"
-    const stars = Math.round(product.rating.rate);
+    const stars = Math.round(product.ratingsAverage);
     let starsHTML = '';
     for (let i = 0; i < stars; i++) {
         starsHTML += '<i class="fa-solid fa-star"></i>';
@@ -65,16 +65,16 @@ function viewProductDetails(product) {
     modalBody.innerHTML = `
         <div class="product-details">
         <div class="product-image">
-            <img src="${product.image}" alt="${product.title}">
+            <img src="${product.imageCover}" alt="${product.title}">
         </div>
         <div class="product-info">
             <h2>${product.title}</h2>
-            <p><strong>Category:</strong> ${product.category}</p>
+            <p><strong>Category:</strong> ${product.category.name}</p>
             <p><strong>Price:</strong> $${product.price}</p>
             <p>${product.description}</p>
             <div class="rating">
              ${starsHTML}
-             <span>${product.rating.rate} (${product.rating.count} reviews)</span>
+             <span>${product.ratingsAverage} (${product.ratingsQuantity} reviews)</span>
             </div>
         </div>
         </div>
@@ -91,7 +91,7 @@ function viewProductDetails(product) {
     });
 }
 function loadCategories() {
-    const categories = [...new Set(allProducts.map(product => product.category))];
+    const categories = [...new Set(allProducts.map(product => product.category.name))];
     const categorySelect = document.getElementById('category');
     categories.forEach(category => {
         const option = document.createElement('option');
@@ -117,7 +117,7 @@ function applyFilters() {
     filteredProducts = allProducts.filter(product => {
         return (
             product.title.toLowerCase().includes(searchValue) &&
-            (categoryValue === "" || product.category === categoryValue) &&
+            (categoryValue === "" || product.category.name === categoryValue) &&
             product.price >= minPrice &&
             product.price <= maxPrice
         );
@@ -190,7 +190,7 @@ function renderCart() {
         const cartItem = document.createElement('div');
         cartItem.classList.add('cart-item');
         cartItem.innerHTML = `
-            <img src="${item.image}" alt="${item.title}">
+            <img src="${item.imageCover}" alt="${item.title}">
             <div class="cart-info">
                 <h4>${item.title}</h4>
                 <div class="cart-bottom">
